@@ -17,7 +17,7 @@ ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 
 X = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 UNDO = '<svg viewBox="0 0 24 24"><path d="M9 13L4.5 8.5 9 4"/><path d="M4.5 8.5H14a5.5 5.5 0 010 11h-3"/></svg>'
 SHOTS = ["camera", "hold", "developing", "retext", "retextcheck", "pdfpick", "pdfsel", "retype", "retyped", "pick", "tick", "selected", "sign", "signing", "signed", "throw", "ready"]
-CHAPTERS = [0, 0, 0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5]   # cărui pas îi aparține fiecare ecran
+CUTS = [0, 5.9, 10.5, 15.4, 20.0, 24.0, 26.2]   # secunda la care începe fiecare pas în assets/app/fila-flow.mp4 (ultimul = sfârșitul)
 e = html.escape
 
 
@@ -93,7 +93,7 @@ def home(lang):
     notes = [t["n_real"], t["n_real"], t["n_pro"], t["n_pro"], t["n_share"], t["n_sig"], t["n_real"]]
     js = {"hero": {k: t[k] for k in ("say", "hold", "scanned", "invite", "sent", "get", "pause", "play", "replay")}
           | {"word": [t["d_l2"][1], t["d_new"]], "name": t["d_person"]},
-          "gestures": t["g6"], "notes": notes, "chapters": CHAPTERS, "edit": {"label": t["e_label"], "ok": t["e_ok"]}}
+          "gestures": t["g6"], "notes": notes, "cuts": CUTS, "edit": {"label": t["e_label"], "ok": t["e_ok"]}}
     frames = "\n".join(f'        <img src="{r}assets/app/{n}.webp" alt="" width="603" height="1311"{"" if i < 2 else " loading=\"lazy\""}>' for i, n in enumerate(SHOTS))
     six = " ".join(f"<span>{e(w)}</span>" for w in t["words6"])
     free = "\n".join(f"          <li>{e(x)}<i></i><b>{e(t['free'])}</b></li>" for x in t["b_free"])
@@ -161,9 +161,8 @@ def home(lang):
       <p class="sub">{e(t['g6'][0])}</p>
       <p class="note">{e(t['n_real'])}</p>
     </div>
-    <div class="screen" role="img" aria-label="{e(t['g_alt'])}">
-{frames}
-      <i class="lampline" aria-hidden="true"></i>
+    <div class="screen">
+      <video muted playsinline preload="auto" poster="{r}assets/app/fila-flow.jpg" aria-label="{e(t['g_alt'])}"><source src="{r}assets/app/fila-flow.mp4" type="video/mp4"></video>
     </div>
     <div class="rail" aria-hidden="true"><i></i></div>
   </div>

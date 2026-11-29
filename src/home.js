@@ -5,45 +5,38 @@
   const onScroll = () => root.classList.toggle('scrolled', scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ——— Trei gesturi ——— */
+  /* ——— Cei șase pași pe telefon: o înregistrare reală a aplicației, care rulează singură.
+         Cuvântul activ urmează filmul; derularea îl duce la pasul ei, fără să-l oprească. ——— */
   const take = document.getElementById('gestures');
   if (take) {
-    const pin = take.querySelector('.pin'), frames = [...take.querySelectorAll('.screen img')], words = [...take.querySelectorAll('.words span')];
-    const sub = take.querySelector('.sub'), fill = take.querySelector('.rail i');
-    const note = take.querySelector('.note');
-    const chapter = f => F.chapters[Math.max(0, Math.min(frames.length - 1, Math.round(f)))];
+    const pin = take.querySelector('.pin'), v = take.querySelector('video'), words = [...take.querySelectorAll('.words span')], list = take.querySelector('.words');
+    const sub = take.querySelector('.sub'), note = take.querySelector('.note'), fill = take.querySelector('.rail i');
+    const cuts = F.cuts, last = cuts.length - 2, end = cuts[last + 1];
     const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-    let target = 0, now = 0, shown = 0, raf = 0;
+    const chapterAt = t => { let c = 0; while (c < last && t >= cuts[c + 1] - 0.04) c++; return c; };
+    let shown = -1, scrollC = 0, inView = false, p = 0;
+    const seek = c => { try { v.currentTime = calm ? cuts[c + 1] - 0.1 : cuts[c] + 0.03; } catch {} if (inView && !calm) v.play().catch(() => {}); };
     const measure = () => {
       const r = take.getBoundingClientRect(), span = r.height - innerHeight;
-      target = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-      enter = smooth(0.1, 0.92, 1 - r.top / innerHeight);
-      if (!raf) raf = requestAnimationFrame(tick);
+      p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      pin.style.setProperty('--in', calm ? 1 : smooth(0.1, 0.92, 1 - r.top / innerHeight).toFixed(3));
+      const c = Math.min(last, Math.floor(p * (last + 1))), now = chapterAt(v.currentTime || 0);
+      if (c !== scrollC) { if (c > now || c < scrollC) seek(c); scrollC = c; }
+      const vis = r.top < innerHeight * 0.55 && r.bottom > innerHeight * 0.45;
+      if (vis !== inView) { inView = vis; if (vis && !calm && !v.ended) v.play().catch(() => {}); else v.pause(); }
     };
-    const lamp = take.querySelector('.lampline'), list = take.querySelector('.words');
-    let cur = -1, enter = 1;
-    const mark = c => { const w = words[c]; if (w) { list.style.setProperty('--wy', w.offsetTop + 'px'); list.style.setProperty('--wh', w.offsetHeight + 'px'); } };
-    const tick = () => {
-      raf = 0;
-      now = calm ? target : now + (target - now) * 0.16;
-      if (Math.abs(target - now) < 0.0004) now = target; else raf = requestAnimationFrame(tick);
-      pin.style.setProperty('--in', calm ? 1 : enter.toFixed(3));
-      const f = now * (frames.length - 1), n = Math.max(0, Math.min(frames.length - 1, Math.round(f)));
-      if (n !== cur) {                                // alt ecran: topire în același pas, lumina de scaner între pași
-        const jump = cur >= 0 && F.chapters[n] !== F.chapters[cur];
-        frames.forEach((im, k) => { im.classList.toggle('was', k === cur); im.classList.remove('wipe'); im.classList.toggle('on', k === n); });
-        if (jump && !calm) { void frames[n].offsetWidth; frames[n].classList.add('wipe'); lamp.classList.remove('go'); void lamp.offsetWidth; lamp.classList.add('go'); }
-        cur = n;
-      }
-      const moving = now > 0.012, c = chapter(f);
+    const frame = () => {
+      const t = v.currentTime || 0, c = chapterAt(t), moving = t > 0.2 || p > 0.012;
       pin.classList.toggle('moving', moving);
-      words.forEach((w, k) => w.classList.toggle('on', k === c)); mark(c);
+      words.forEach((w, k) => w.classList.toggle('on', k === c));
+      const w = words[c]; list.style.setProperty('--wy', w.offsetTop + 'px'); list.style.setProperty('--wh', w.offsetHeight + 'px');
       const want = moving ? c + 1 : 0;
       if (want !== shown) { shown = want; const put = () => { sub.textContent = F.gestures[shown]; note.textContent = F.notes[shown]; };
         if (calm) put(); else { sub.classList.add('swap'); note.classList.add('swap'); setTimeout(() => { put(); sub.classList.remove('swap'); note.classList.remove('swap'); }, 200); } }
-      fill.style.transform = `scaleX(${now})`;
+      fill.style.transform = `scaleX(${Math.min(1, t / end)})`;
+      requestAnimationFrame(frame);
     };
-    addEventListener('scroll', measure, { passive: true }); addEventListener('resize', measure); measure();
+    addEventListener('scroll', measure, { passive: true }); addEventListener('resize', measure); measure(); frame();
   }
 
   /* ——— Un cuvânt subliniat se poate rescrie: scrii peste el, iar rândul se rearanjează singur ——— */
