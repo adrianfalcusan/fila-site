@@ -321,7 +321,7 @@ a { color: inherit; text-decoration: none; }
 .js .leaf[data-reveal] { opacity: 0; transform: translateY(54px) rotate(-1.6deg) scale(1.03); }
 .js .leaf[data-reveal].seen { opacity: 1; transform: rotate(var(--tilt, 0deg)); transition: opacity 0.5s var(--lag, 0s), transform 0.9s var(--land) var(--lag, 0s); }
 /* Două foi puse alături pe masă, puțin strâmbe, ca lăsate din mână */
-.desk.two { min-height: 0; padding-top: 120px; padding-bottom: 40px; gap: 34px; }
+.desk.two { min-height: 0; padding-top: 120px; padding-bottom: 64px; gap: 34px; }
 .spread { display: flex; justify-content: center; align-items: flex-start; gap: clamp(18px, 3.4vw, 54px); width: 100%; }
 .spread .leaf { width: min(42vw, 440px, calc((100svh - 250px) * 0.708)); min-width: 0; flex: none; }
 .spread .leaf:first-child { --tilt: -1.7deg; }

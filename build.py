@@ -197,7 +197,6 @@ def home(lang):
       </div>
     </article>
   </div>
-  <p class="status cap">{e(t['p_status'])} {e(t['b_status'])}</p>
 </section>
 
 <section class="last" id="get">
