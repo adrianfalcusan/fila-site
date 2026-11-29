@@ -1,0 +1,91 @@
+/* Fila — site. Tokenii vin din lumea aplicației (docs/DESIGN.md §2, App/World.swift):
+   scena = noaptea de cerneală, foaia = singurul lucru alb și net, sticla = controalele,
+   cerneala = doar ce scrie omul, lumina = ce face aplicația (fire de 1–1,5 px). */
+:root {
+  --night-top: #171b28;
+  --night-bottom: #08090d;
+  --pool: #2b3350;
+  --paper: #ffffff;
+  --paper-raw: #d5d8de;          /* hârtia văzută de cameră, înainte de curățare */
+  --ink: #1733a8;
+  --ink-black: #0b0c10;
+  --doc-soft: #8b8e97;
+  --lamp: #5c94ff;
+  --text: #ffffff;
+  --text-2: rgba(255, 255, 255, 0.62);
+  --text-3: rgba(255, 255, 255, 0.34);
+  --hair: rgba(255, 255, 255, 0.14);
+
+  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --doc: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+
+  --m: 20px;                     /* margine laterală, ca în aplicație */
+  --glass: 52px;                 /* control de sticlă */
+  --main: 56px;                  /* butonul principal */
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --land: cubic-bezier(0.3, 1.28, 0.5, 1);
+}
+@media (min-width: 900px) { :root { --m: 32px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--ui);
+  color: var(--text);
+  background: var(--night-bottom);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+
+/* Scena: o baltă de lumină sus, întuneric jos. */
+.scene {
+  background:
+    radial-gradient(110% 62% at 50% -6%, var(--pool) 0%, rgba(43, 51, 80, 0) 70%),
+    linear-gradient(180deg, var(--night-top) 0%, var(--night-bottom) 78%);
+  background-color: var(--night-bottom);
+}
+
+/* Sticla */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: background 0.2s, transform 0.25s var(--out);
+}
+.glass:hover { background: rgba(255, 255, 255, 0.16); }
+.glass:active { transform: scale(0.95); }
+.pill { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 20px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.round { display: inline-grid; place-items: center; width: var(--glass); height: var(--glass); border-radius: 50%; }
+.round svg { width: 20px; height: 20px; stroke: #fff; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Butonul principal: capsulă albă, text negru, mereu în mijloc. */
+.primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: var(--main); min-width: 200px; padding: 0 30px; border-radius: 28px;
+  background: #fff; color: #000; font-size: 17px; font-weight: 600; letter-spacing: -0.015em;
+  transition: transform 0.25s var(--out), opacity 0.2s;
+}
+.primary:hover { transform: scale(1.025); }
+.primary:active { transform: scale(0.96); }
+
+/* Antetul */
+.top { display: flex; align-items: center; justify-content: space-between; padding: 14px var(--m); }
+.mark { font-size: 19px; font-weight: 700; letter-spacing: -0.03em; }
+.top nav { display: flex; gap: 8px; }
+
+/* Foaia */
+.paper {
+  background: var(--paper); color: var(--ink-black); border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 34px 70px -18px rgba(0, 0, 0, 0.62);
+}
+
+.status { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; text-align: center; text-wrap: balance; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0s !important; transition-duration: 0.001ms !important; }
+}
