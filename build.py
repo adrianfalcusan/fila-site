@@ -168,38 +168,36 @@ def home(lang):
   </div>
 </section>
 
-<section class="desk" id="privacy">
-  <article class="leaf paper" data-reveal>
-    <div class="page">
-      <h2>{e(t['p_h'])}</h2>
-      <div class="rule"></div>
-      <p class="lead">{e(t['p_lead'])}</p>
-      <ol>
+<section class="desk two" id="papers">
+  <div class="spread">
+    <article class="leaf paper" id="privacy" data-reveal>
+      <div class="page">
+        <h2>{e(t['p_h'])}</h2>
+        <div class="rule"></div>
+        <p class="lead">{e(t['p_lead'])}</p>
+        <ol>
 {items}
-      </ol>
-      <p class="foot"><a href="{r}{u['privacy']}">{e(t['p_link'])}</a></p>
-    </div>
-  </article>
-  <p class="status cap">{e(t['p_status'])}</p>
-</section>
-
-<section class="desk" id="price">
-  <article class="leaf paper" data-reveal>
-    <div class="page">
-      <h2>{e(t['b_h'])}</h2>
-      <div class="rule"></div>
-      <ul class="bill">
+        </ol>
+        <p class="foot"><a href="{r}{u['privacy']}">{e(t['p_link'])}</a></p>
+      </div>
+    </article>
+    <article class="leaf paper" id="price" data-reveal>
+      <div class="page">
+        <h2>{e(t['b_h'])}</h2>
+        <div class="rule"></div>
+        <ul class="bill">
 {free}
-        <li class="head">{e(t['b_pro'])}</li>
+          <li class="head">{e(t['b_pro'])}</li>
 {pro}
-        <li>{e(t['b_year'])}<i></i><b>{e(t['b_year_p'])}</b></li>
-        <li>{e(t['b_once'])}<i></i><b>{e(t['b_once_p'])}</b></li>
-      </ul>
-      <p class="soft">{e(t['b_note'])}</p>
-      <p class="soft foot"><span class="draft">{e(t['b_draft'])}</span></p>
-    </div>
-  </article>
-  <p class="status cap">{e(t['b_status'])}</p>
+          <li>{e(t['b_year'])}<i></i><b>{e(t['b_year_p'])}</b></li>
+          <li>{e(t['b_once'])}<i></i><b>{e(t['b_once_p'])}</b></li>
+        </ul>
+        <p class="soft">{e(t['b_note'])}</p>
+        <p class="soft foot"><span class="draft">{e(t['b_draft'])}</span></p>
+      </div>
+    </article>
+  </div>
+  <p class="status cap">{e(t['p_status'])} {e(t['b_status'])}</p>
 </section>
 
 <section class="last" id="get">
