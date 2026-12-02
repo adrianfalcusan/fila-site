@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#171b28">
 <title>Politica de confidențialitate — Filă</title>
-<meta name="description" content="Ce face Filă cu datele tale: nimic nu pleacă de pe telefon dacă nu trimiți tu.">
+<meta name="description" content="Ce face Filă cu datele tale: documentele rămân pe telefon, cu o singură excepție, pe care o alegi tu.">
 <link rel="alternate" hreflang="ro" href="../../ro/confidentialitate/">
 <link rel="alternate" hreflang="en" href="../../privacy/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310131c'/%3E%3Crect x='18' y='11' width='28' height='42' rx='2' fill='%23fff'/%3E%3Cpath d='M23 42c3-7 5-7 7-1s4 5 6-1 3-5 5-1' fill='none' stroke='%231733a8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -28,16 +28,18 @@
     <div class="inner">
       <h1>Politica de confidențialitate</h1>
       <div class="rule"></div>
-      <p class="soft">Ultima actualizare: 29 noiembrie 2026</p>
+      <p class="soft">Ultima actualizare: 2 decembrie 2026</p>
       <h2>Pe scurt</h2>
-      <p>Filă nu are cont și nu are server. Scanările, documentele și semnăturile tale sunt ținute pe iPhone-ul tău. Prin aplicație nu colectăm, nu păstrăm și nu transmitem date personale.</p>
+      <p>Filă nu are cont. Scanările, documentele și semnăturile tale sunt ținute pe iPhone-ul tău.</p>
+      <p>Există o singură excepție. Când folosești „Transformă în text” și ți-ai dat acordul, poza paginii aceleia trece prin serverul Filă la Anthropic, al cărui model de inteligență artificială, Claude, o citește și trimite textul înapoi. Serverul Filă nu păstrează pagina. Poți opri asta oricând din Setări; atunci paginile sunt citite pe telefon, mai puțin exact.</p>
+      <p>Filă nu are reclame, analytics sau urmărire.</p>
       <h2>Cine suntem</h2>
       <p>Filă e făcută de Adrian Fălcușan. Ne poți scrie la <a href="mailto:falcusan.apps@gmail.com">falcusan.apps@gmail.com</a>.</p>
       <h2>Ce rămâne pe telefonul tău</h2>
       <ul>
         <li>paginile pe care le scanezi și fișierele pe care le deschizi în Filă;</li>
         <li>semnăturile desenate sau luate cu camera;</li>
-        <li>textul pe care Filă îl citește din documente, recunoscut pe telefon;</li>
+        <li>textul pe care Filă îl citește din documente, inclusiv textul primit înapoi de la „Transformă în text”;</li>
         <li>setările tale.</li>
       </ul>
       <p>Toate stau în spațiul aplicației, pe dispozitivul tău. Dacă faci copii de siguranță ale iPhone-ului în iCloud sau pe un computer, copia le poate include; de acea copie răspunde Apple sau răspunzi tu, nu noi.</p>
@@ -46,18 +48,29 @@
         <li>Camera: ca să scanezi pagini și ca să iei o semnătură de pe hârtie. Imaginea e prelucrată pe iPhone-ul tău.</li>
         <li>Poze și Fișiere: doar pozele sau fișierele pe care le alegi, și doar când hotărăști să imporți sau să salvezi ceva.</li>
       </ul>
-      <h2>Când pleacă ceva de pe telefon</h2>
-      <p>Doar când trimiți, partajezi sau salvezi tu un document, prin meniul de partajare din iOS sau prin aplicația Fișiere. Din acel moment, aplicația sau serviciul care îl primește își aplică propria politică de confidențialitate.</p>
+      <h2>„Transformă în text”: ce pleacă de pe telefon</h2>
+      <p>Filă te întreabă înainte de prima dată. Până nu ești de acord, nu se trimite nimic; dacă spui nu, pagina e citită pe telefon. Îți poți schimba răspunsul din Setările Filă.</p>
+      <p>Când ești de acord, de fiecare dată când transformi o pagină în text, aplicația trimite:</p>
+      <ul>
+        <li>o poză a acelei singure pagini (cel mult 2.000 de pixeli pe latura lungă), niciodată restul documentului;</li>
+        <li>un identificator aleator, făcut de aplicație la instalare. Nu e legat de numele tău, de contul Apple sau de telefon și se schimbă dacă reinstalezi Filă;</li>
+        <li>dacă ai Filă Pro, dovada de cumpărare semnată de Apple, ca serverul să-ți poată verifica abonamentul. Ea conține abonamentul și datele lui, nu numele, adresa de e-mail sau datele tale de plată.</li>
+      </ul>
+      <p>Serverul Filă dă poza mai departe la Anthropic și întoarce textul pe telefonul tău. Nu păstrează poza sau textul și nu le scrie în jurnale. Ține doar numărul de pagini pe identificator și pe lună, ca să aplice limita lunară.</p>
+      <p>Anthropic prelucrează poza ca s-o citească, după termenii Anthropic pentru clienții API. Serverul Filă rulează pe Supabase. Ca majoritatea serviciilor de găzduire, Supabase poate păstra jurnale tehnice ale cererilor, cum ar fi adresa IP și ora cererii.</p>
+      <h2>Când mai pleacă ceva de pe telefon</h2>
+      <p>Când trimiți, partajezi sau salvezi tu un document, prin meniul de partajare din iOS sau prin aplicația Fișiere. Din acel moment, aplicația sau serviciul care îl primește își aplică propria politică de confidențialitate.</p>
       <h2>Ce primim noi</h2>
-      <p>Din aplicație, nimic. Filă nu conține analytics, reclame sau cod de urmărire de la terți.</p>
+      <p>În afară de numărul de pagini descris mai sus, nimic. Filă nu conține analytics, reclame sau cod de urmărire de la terți.</p>
       <p>Apple ne poate arăta cifre anonime, agregate, cum ar fi numărul de descărcări și de căderi, dacă ai acceptat în iOS să le împarți cu dezvoltatorii. Cumpărăturile sunt procesate de Apple; noi nu vedem niciodată datele tale de plată.</p>
       <h2>Site-ul acesta</h2>
       <p>Paginile acestea nu pun cookie-uri și nu încarcă analytics. Semnătura pe care o poți desena pe prima pagină rămâne în browserul tău și dispare când pleci de pe pagină.</p>
       <p>Site-ul e găzduit pe GitHub Pages. GitHub poate păstra jurnale de server obișnuite, cum ar fi adresa IP și ora cererii, așa cum descrie în propria declarație de confidențialitate.</p>
       <h2>Copii</h2>
-      <p>Filă nu se adresează copiilor și nu colectează date personale de la nimeni.</p>
+      <p>Filă nu se adresează copiilor.</p>
       <h2>Drepturile tale</h2>
-      <p>Fiindcă nu avem date personale despre tine, nu avem ce să căutăm, să corectăm sau să ștergem. Poți șterge oricând un document din aplicație, iar ștergerea aplicației șterge tot ce a păstrat ea. Dacă socotești că drepturile tale privind protecția datelor au fost încălcate, ne poți scrie nouă sau autorității de protecție a datelor din țara ta.</p>
+      <p>Poți opri oricând trimiterea paginilor, oprind „Transformă în text” din Setările Filă. Poți șterge oricând un document din aplicație, iar ștergerea aplicației șterge tot ce a păstrat ea pe telefon.</p>
+      <p>Numărul de pagini de pe server e legat doar de identificatorul aleator, așa că nu-l putem găsi după numele sau adresa ta de e-mail. Pentru orice întrebare despre datele tale sau ca să-ți exerciți drepturile din legea protecției datelor, scrie-ne. Poți face plângere și la autoritatea de protecție a datelor din țara ta.</p>
       <h2>Schimbări</h2>
       <p>Dacă politica se schimbă, versiunea nouă va fi publicată pe această pagină, cu o dată nouă.</p>
     </div>

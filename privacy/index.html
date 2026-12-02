@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#171b28">
 <title>Privacy policy — Fila</title>
-<meta name="description" content="What Fila does with your data: nothing leaves your phone unless you send it.">
+<meta name="description" content="What Fila does with your data: your documents stay on your phone, with one exception that you choose.">
 <link rel="alternate" hreflang="en" href="../privacy/">
 <link rel="alternate" hreflang="ro" href="../ro/confidentialitate/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310131c'/%3E%3Crect x='18' y='11' width='28' height='42' rx='2' fill='%23fff'/%3E%3Cpath d='M23 42c3-7 5-7 7-1s4 5 6-1 3-5 5-1' fill='none' stroke='%231733a8' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -28,16 +28,18 @@
     <div class="inner">
       <h1>Privacy policy</h1>
       <div class="rule"></div>
-      <p class="soft">Last updated: 29 November 2026</p>
+      <p class="soft">Last updated: 2 December 2026</p>
       <h2>In short</h2>
-      <p>Fila has no account and no server. Your scans, documents and signatures are kept on your iPhone. We do not collect, store or share personal data through the app.</p>
+      <p>Fila has no account. Your scans, documents and signatures are kept on your iPhone.</p>
+      <p>There is one exception. When you use “Turn into text” and have agreed to it, the picture of that page goes through Fila’s server to Anthropic, whose AI model Claude reads it and sends the text back. Fila’s server does not keep the page. You can turn this off in Settings at any time; pages are then read on your phone, less exactly.</p>
+      <p>Fila has no ads, no analytics and no tracking.</p>
       <h2>Who we are</h2>
       <p>Fila is made by Adrian Fălcușan. You can write to us at <a href="mailto:falcusan.apps@gmail.com">falcusan.apps@gmail.com</a>.</p>
       <h2>What stays on your phone</h2>
       <ul>
         <li>the pages you scan and the files you open in Fila;</li>
         <li>the signatures you draw or capture with the camera;</li>
-        <li>the text Fila reads from your documents, which is recognised on the device;</li>
+        <li>the text Fila reads from your documents, including the text that comes back from “Turn into text”;</li>
         <li>your settings.</li>
       </ul>
       <p>All of this is stored in the app's own storage on your device. If you back up your iPhone to iCloud or to a computer, the backup may include it; that copy is handled by Apple or by you, not by us.</p>
@@ -46,18 +48,29 @@
         <li>Camera: to scan pages and to capture a signature from paper. The image is processed on your iPhone.</li>
         <li>Photos and Files: only the pictures or files you pick, and only when you choose to import or save something.</li>
       </ul>
-      <h2>When something leaves your phone</h2>
-      <p>Only when you send, share or save a document yourself, through the iOS share sheet or the Files app. From that moment the app or service that receives it applies its own privacy policy.</p>
+      <h2>“Turn into text”: what leaves your phone</h2>
+      <p>Fila asks before the first time. Until you agree, nothing is sent; if you say no, the page is read on your phone. You can change your answer in Fila’s Settings.</p>
+      <p>When you agree, each time you turn a page into text the app sends:</p>
+      <ul>
+        <li>a picture of that one page (at most 2,000 pixels on the long side), never the rest of the document;</li>
+        <li>a random identifier made by the app when it was installed. It is not linked to your name, your Apple account or your phone, and it changes if you reinstall Fila;</li>
+        <li>if you have Fila Pro, the proof of purchase signed by Apple, so the server can check your subscription. It holds the subscription and its dates, not your name, e-mail or payment details.</li>
+      </ul>
+      <p>Fila’s server passes the picture to Anthropic and returns the text to your phone. It does not store the picture or the text, and does not write them to its logs. It keeps only a count of pages per identifier and month, to apply the monthly limit.</p>
+      <p>Anthropic processes the picture to read it, under Anthropic’s terms for API customers. Fila’s server runs on Supabase. Like most hosting services, Supabase may keep technical request logs, such as an IP address and the time of a request.</p>
+      <h2>When else something leaves your phone</h2>
+      <p>When you send, share or save a document yourself, through the iOS share sheet or the Files app. From that moment the app or service that receives it applies its own privacy policy.</p>
       <h2>What we receive</h2>
-      <p>Nothing from the app itself. Fila contains no analytics, no advertising and no third-party tracking code.</p>
+      <p>Apart from the page count described above, nothing. Fila contains no analytics, no advertising and no third-party tracking code.</p>
       <p>Apple may show us anonymous, aggregated figures such as downloads and crash counts, if you have agreed in iOS to share them with developers. Purchases are processed by Apple; we never see your payment details.</p>
       <h2>This website</h2>
       <p>These pages set no cookies and load no analytics. The signature you can draw on the home page stays in your browser and is gone when you leave the page.</p>
       <p>The site is hosted on GitHub Pages. GitHub may keep standard server logs, such as the IP address and the time of a request, as described in its own privacy statement.</p>
       <h2>Children</h2>
-      <p>Fila is not aimed at children, and it collects no personal data from anyone.</p>
+      <p>Fila is not aimed at children.</p>
       <h2>Your rights</h2>
-      <p>Because we hold no personal data about you, there is nothing for us to look up, correct or delete. You can remove a document inside the app at any time, and deleting the app removes everything it stored. If you believe your data protection rights have been affected, you can write to us or to the data protection authority in your country.</p>
+      <p>You can stop sending pages at any time by turning off “Turn into text” in Fila’s Settings. You can remove a document inside the app at any time, and deleting the app removes everything it stored on the phone.</p>
+      <p>The page count on the server is tied only to the random identifier, so we cannot find it from your name or e-mail address. For any question about your data, or to exercise your rights under data protection law, write to us. You can also complain to the data protection authority in your country.</p>
       <h2>Changes</h2>
       <p>If this policy changes, the new version will be published on this page with a new date.</p>
     </div>

@@ -3,7 +3,7 @@
 # Textele juridice sunt CIORNE: de verificat cu un jurist înainte de lansare.
 
 EMAIL = "falcusan.apps@gmail.com"           # confirmat de Adrian pe 29.11.2026
-UPDATED = {"en": "29 November 2026", "ro": "29 noiembrie 2026"}
+UPDATED = {"en": "2 December 2026", "ro": "2 decembrie 2026"}
 
 URLS = {
     "en": {"home": "", "privacy": "privacy/", "terms": "terms/", "support": "support/"},
@@ -64,18 +64,18 @@ HOME = {
         "e_cap": "The same thing in the app.", "e_label": "New text", "e_ok": "Change",
         "e_alt": "Fila on an iPhone: a word in a received PDF is selected, retyped and replaced.",
         # declarația
-        "p_h": "Declaration", "p_lead": "Fila works on your phone and nowhere else.",
-        "p_items": ["There is no account to create.",
-                    "There is no server. Scanning, reading and editing happen on your iPhone.",
-                    "There are no ads and no trackers. Fila collects nothing about you.",
-                    "A document leaves your phone only when you send it yourself."],
-        "p_link": "Read the privacy policy", "p_status": "Everything stays on your phone.",
+        "p_h": "Declaration", "p_lead": "Fila works on your phone, with one exception that you choose.",
+        "p_items": ["There is no account to create. There are no ads and no trackers.",
+                    "Scanning, signing and editing happen on your iPhone.",
+                    "The exception: if you allow it, “Turn into text” sends that page through Fila’s server to Claude, an AI model by Anthropic, which reads it. Fila does not keep the page.",
+                    "Otherwise a document leaves your phone only when you send it yourself."],
+        "p_link": "Read the privacy policy", "p_status": "Nothing leaves your phone unless you choose.",
         # prețul
         "b_h": "Price list", "free": "Free",
         "b_free": ["Scanning, every page", "Signing, writing, dates, ticks", "Sending as PDF or JPG, no watermark", "“Sign with Fila” from the share sheet"],
         "b_pro": "Fila Pro",
         "b_pro_items": ["Change the text inside a PDF", "Turn a scan into a PDF with real text"],
-        "b_year": "per year", "b_year_p": "$19.99", "b_once": "once, for good", "b_once_p": "$49.99",
+        "b_year": "per year", "b_year_p": "$24.99", "b_once": "per month", "b_once_p": "$4.99",
         "b_note": "Your first three Pro documents are free. You see the price before you do the work, never after.",
         "b_draft": "Provisional prices, set before launch.",
         "b_status": "Scanning, signing and sending stay free.",
@@ -132,17 +132,17 @@ HOME = {
         "e_fine": "În Filă asta se întâmplă chiar în PDF, cu fontul documentului. Face parte din Filă Pro, care mai poate face dintr-o scanare un PDF cu text adevărat.",
         "e_cap": "Același lucru, în aplicație.", "e_label": "Textul nou", "e_ok": "Schimbă",
         "e_alt": "Filă pe un iPhone: un cuvânt dintr-un PDF primit e ales, rescris și înlocuit.",
-        "p_h": "Declarație", "p_lead": "Filă lucrează pe telefonul tău și nicăieri altundeva.",
-        "p_items": ["Nu ai de făcut niciun cont.",
-                    "Nu există server. Scanarea, citirea și editarea se fac pe iPhone-ul tău.",
-                    "Nu există reclame și nici urmărire. Filă nu adună nimic despre tine.",
-                    "Un document pleacă de pe telefon doar când îl trimiți tu."],
-        "p_link": "Citește politica de confidențialitate", "p_status": "Totul rămâne pe telefonul tău.",
+        "p_h": "Declarație", "p_lead": "Filă lucrează pe telefonul tău, cu o singură excepție, pe care o alegi tu.",
+        "p_items": ["Nu ai de făcut niciun cont. Nu există reclame și nici urmărire.",
+                    "Scanarea, semnatul și editarea se fac pe iPhone-ul tău.",
+                    "Excepția: dacă îți dai acordul, „Transformă în text” trimite pagina aceea prin serverul Filă la Claude, un model de inteligență artificială de la Anthropic, care o citește. Filă nu păstrează pagina.",
+                    "În rest, un document pleacă de pe telefon doar când îl trimiți tu."],
+        "p_link": "Citește politica de confidențialitate", "p_status": "Nimic nu pleacă de pe telefon fără să alegi tu.",
         "b_h": "Listă de prețuri", "free": "Gratuit",
         "b_free": ["Scanatul, cu toate paginile", "Semnătură, text, dată, bifă", "Trimiterea ca PDF sau JPG, fără filigran", "„Semnează cu Filă” din meniul de partajare"],
         "b_pro": "Filă Pro",
         "b_pro_items": ["Schimbi textul dintr-un PDF", "Faci dintr-o scanare un PDF cu text adevărat"],
-        "b_year": "pe an", "b_year_p": "99,99 lei", "b_once": "o dată, pentru totdeauna", "b_once_p": "249,99 lei",
+        "b_year": "pe an", "b_year_p": "24,99 USD", "b_once": "pe lună", "b_once_p": "4,99 USD",   # lei: de ales de Adrian din treptele RON
         "b_note": "Primele trei documente Pro sunt gratuite. Vezi prețul înainte de muncă, niciodată după.",
         "b_draft": "Prețuri provizorii, stabilite înainte de lansare.",
         "b_status": "Scanatul, semnatul și trimisul rămân gratuite.",
@@ -160,50 +160,76 @@ WHO = {"en": "Adrian Fălcușan", "ro": "Adrian Fălcușan"}   # de confirmat c�
 
 DOCS = {
     "privacy": {
-        "en": ("Privacy policy", "What Fila does with your data: nothing leaves your phone unless you send it.", [
-            ("In short", ["Fila has no account and no server. Your scans, documents and signatures are kept on your iPhone. We do not collect, store or share personal data through the app."]),
+        "en": ("Privacy policy", "What Fila does with your data: your documents stay on your phone, with one exception that you choose.", [
+            ("In short", [
+                "Fila has no account. Your scans, documents and signatures are kept on your iPhone.",
+                "There is one exception. When you use “Turn into text” and have agreed to it, the picture of that page goes through Fila’s server to Anthropic, whose AI model Claude reads it and sends the text back. Fila’s server does not keep the page. You can turn this off in Settings at any time; pages are then read on your phone, less exactly.",
+                "Fila has no ads, no analytics and no tracking."]),
             ("Who we are", [f"Fila is made by {WHO['en']}. You can write to us at {EMAIL}."]),
             ("What stays on your phone", [
                 "- the pages you scan and the files you open in Fila;",
                 "- the signatures you draw or capture with the camera;",
-                "- the text Fila reads from your documents, which is recognised on the device;",
+                "- the text Fila reads from your documents, including the text that comes back from “Turn into text”;",
                 "- your settings.",
                 "All of this is stored in the app's own storage on your device. If you back up your iPhone to iCloud or to a computer, the backup may include it; that copy is handled by Apple or by you, not by us."]),
             ("Permissions", [
                 "- Camera: to scan pages and to capture a signature from paper. The image is processed on your iPhone.",
                 "- Photos and Files: only the pictures or files you pick, and only when you choose to import or save something."]),
-            ("When something leaves your phone", ["Only when you send, share or save a document yourself, through the iOS share sheet or the Files app. From that moment the app or service that receives it applies its own privacy policy."]),
+            ("“Turn into text”: what leaves your phone", [
+                "Fila asks before the first time. Until you agree, nothing is sent; if you say no, the page is read on your phone. You can change your answer in Fila’s Settings.",
+                "When you agree, each time you turn a page into text the app sends:",
+                "- a picture of that one page (at most 2,000 pixels on the long side), never the rest of the document;",
+                "- a random identifier made by the app when it was installed. It is not linked to your name, your Apple account or your phone, and it changes if you reinstall Fila;",
+                "- if you have Fila Pro, the proof of purchase signed by Apple, so the server can check your subscription. It holds the subscription and its dates, not your name, e-mail or payment details.",
+                "Fila’s server passes the picture to Anthropic and returns the text to your phone. It does not store the picture or the text, and does not write them to its logs. It keeps only a count of pages per identifier and month, to apply the monthly limit.",
+                "Anthropic processes the picture to read it, under Anthropic’s terms for API customers. Fila’s server runs on Supabase. Like most hosting services, Supabase may keep technical request logs, such as an IP address and the time of a request."]),
+            ("When else something leaves your phone", ["When you send, share or save a document yourself, through the iOS share sheet or the Files app. From that moment the app or service that receives it applies its own privacy policy."]),
             ("What we receive", [
-                "Nothing from the app itself. Fila contains no analytics, no advertising and no third-party tracking code.",
+                "Apart from the page count described above, nothing. Fila contains no analytics, no advertising and no third-party tracking code.",
                 "Apple may show us anonymous, aggregated figures such as downloads and crash counts, if you have agreed in iOS to share them with developers. Purchases are processed by Apple; we never see your payment details."]),
             ("This website", [
                 "These pages set no cookies and load no analytics. The signature you can draw on the home page stays in your browser and is gone when you leave the page.",
                 "The site is hosted on GitHub Pages. GitHub may keep standard server logs, such as the IP address and the time of a request, as described in its own privacy statement."]),
-            ("Children", ["Fila is not aimed at children, and it collects no personal data from anyone."]),
-            ("Your rights", ["Because we hold no personal data about you, there is nothing for us to look up, correct or delete. You can remove a document inside the app at any time, and deleting the app removes everything it stored. If you believe your data protection rights have been affected, you can write to us or to the data protection authority in your country."]),
+            ("Children", ["Fila is not aimed at children."]),
+            ("Your rights", [
+                "You can stop sending pages at any time by turning off “Turn into text” in Fila’s Settings. You can remove a document inside the app at any time, and deleting the app removes everything it stored on the phone.",
+                "The page count on the server is tied only to the random identifier, so we cannot find it from your name or e-mail address. For any question about your data, or to exercise your rights under data protection law, write to us. You can also complain to the data protection authority in your country."]),
             ("Changes", ["If this policy changes, the new version will be published on this page with a new date."]),
         ]),
-        "ro": ("Politica de confidențialitate", "Ce face Filă cu datele tale: nimic nu pleacă de pe telefon dacă nu trimiți tu.", [
-            ("Pe scurt", ["Filă nu are cont și nu are server. Scanările, documentele și semnăturile tale sunt ținute pe iPhone-ul tău. Prin aplicație nu colectăm, nu păstrăm și nu transmitem date personale."]),
+        "ro": ("Politica de confidențialitate", "Ce face Filă cu datele tale: documentele rămân pe telefon, cu o singură excepție, pe care o alegi tu.", [
+            ("Pe scurt", [
+                "Filă nu are cont. Scanările, documentele și semnăturile tale sunt ținute pe iPhone-ul tău.",
+                "Există o singură excepție. Când folosești „Transformă în text” și ți-ai dat acordul, poza paginii aceleia trece prin serverul Filă la Anthropic, al cărui model de inteligență artificială, Claude, o citește și trimite textul înapoi. Serverul Filă nu păstrează pagina. Poți opri asta oricând din Setări; atunci paginile sunt citite pe telefon, mai puțin exact.",
+                "Filă nu are reclame, analytics sau urmărire."]),
             ("Cine suntem", [f"Filă e făcută de {WHO['ro']}. Ne poți scrie la {EMAIL}."]),
             ("Ce rămâne pe telefonul tău", [
                 "- paginile pe care le scanezi și fișierele pe care le deschizi în Filă;",
                 "- semnăturile desenate sau luate cu camera;",
-                "- textul pe care Filă îl citește din documente, recunoscut pe telefon;",
+                "- textul pe care Filă îl citește din documente, inclusiv textul primit înapoi de la „Transformă în text”;",
                 "- setările tale.",
                 "Toate stau în spațiul aplicației, pe dispozitivul tău. Dacă faci copii de siguranță ale iPhone-ului în iCloud sau pe un computer, copia le poate include; de acea copie răspunde Apple sau răspunzi tu, nu noi."]),
             ("Permisiuni", [
                 "- Camera: ca să scanezi pagini și ca să iei o semnătură de pe hârtie. Imaginea e prelucrată pe iPhone-ul tău.",
                 "- Poze și Fișiere: doar pozele sau fișierele pe care le alegi, și doar când hotărăști să imporți sau să salvezi ceva."]),
-            ("Când pleacă ceva de pe telefon", ["Doar când trimiți, partajezi sau salvezi tu un document, prin meniul de partajare din iOS sau prin aplicația Fișiere. Din acel moment, aplicația sau serviciul care îl primește își aplică propria politică de confidențialitate."]),
+            ("„Transformă în text”: ce pleacă de pe telefon", [
+                "Filă te întreabă înainte de prima dată. Până nu ești de acord, nu se trimite nimic; dacă spui nu, pagina e citită pe telefon. Îți poți schimba răspunsul din Setările Filă.",
+                "Când ești de acord, de fiecare dată când transformi o pagină în text, aplicația trimite:",
+                "- o poză a acelei singure pagini (cel mult 2.000 de pixeli pe latura lungă), niciodată restul documentului;",
+                "- un identificator aleator, făcut de aplicație la instalare. Nu e legat de numele tău, de contul Apple sau de telefon și se schimbă dacă reinstalezi Filă;",
+                "- dacă ai Filă Pro, dovada de cumpărare semnată de Apple, ca serverul să-ți poată verifica abonamentul. Ea conține abonamentul și datele lui, nu numele, adresa de e-mail sau datele tale de plată.",
+                "Serverul Filă dă poza mai departe la Anthropic și întoarce textul pe telefonul tău. Nu păstrează poza sau textul și nu le scrie în jurnale. Ține doar numărul de pagini pe identificator și pe lună, ca să aplice limita lunară.",
+                "Anthropic prelucrează poza ca s-o citească, după termenii Anthropic pentru clienții API. Serverul Filă rulează pe Supabase. Ca majoritatea serviciilor de găzduire, Supabase poate păstra jurnale tehnice ale cererilor, cum ar fi adresa IP și ora cererii."]),
+            ("Când mai pleacă ceva de pe telefon", ["Când trimiți, partajezi sau salvezi tu un document, prin meniul de partajare din iOS sau prin aplicația Fișiere. Din acel moment, aplicația sau serviciul care îl primește își aplică propria politică de confidențialitate."]),
             ("Ce primim noi", [
-                "Din aplicație, nimic. Filă nu conține analytics, reclame sau cod de urmărire de la terți.",
+                "În afară de numărul de pagini descris mai sus, nimic. Filă nu conține analytics, reclame sau cod de urmărire de la terți.",
                 "Apple ne poate arăta cifre anonime, agregate, cum ar fi numărul de descărcări și de căderi, dacă ai acceptat în iOS să le împarți cu dezvoltatorii. Cumpărăturile sunt procesate de Apple; noi nu vedem niciodată datele tale de plată."]),
             ("Site-ul acesta", [
                 "Paginile acestea nu pun cookie-uri și nu încarcă analytics. Semnătura pe care o poți desena pe prima pagină rămâne în browserul tău și dispare când pleci de pe pagină.",
                 "Site-ul e găzduit pe GitHub Pages. GitHub poate păstra jurnale de server obișnuite, cum ar fi adresa IP și ora cererii, așa cum descrie în propria declarație de confidențialitate."]),
-            ("Copii", ["Filă nu se adresează copiilor și nu colectează date personale de la nimeni."]),
-            ("Drepturile tale", ["Fiindcă nu avem date personale despre tine, nu avem ce să căutăm, să corectăm sau să ștergem. Poți șterge oricând un document din aplicație, iar ștergerea aplicației șterge tot ce a păstrat ea. Dacă socotești că drepturile tale privind protecția datelor au fost încălcate, ne poți scrie nouă sau autorității de protecție a datelor din țara ta."]),
+            ("Copii", ["Filă nu se adresează copiilor."]),
+            ("Drepturile tale", [
+                "Poți opri oricând trimiterea paginilor, oprind „Transformă în text” din Setările Filă. Poți șterge oricând un document din aplicație, iar ștergerea aplicației șterge tot ce a păstrat ea pe telefon.",
+                "Numărul de pagini de pe server e legat doar de identificatorul aleator, așa că nu-l putem găsi după numele sau adresa ta de e-mail. Pentru orice întrebare despre datele tale sau ca să-ți exerciți drepturile din legea protecției datelor, scrie-ne. Poți face plângere și la autoritatea de protecție a datelor din țara ta."]),
             ("Schimbări", ["Dacă politica se schimbă, versiunea nouă va fi publicată pe această pagină, cu o dată nouă."]),
         ]),
     },
@@ -217,12 +243,15 @@ DOCS = {
                 "Fila places the signature you draw, or capture from paper, on the document as an image.",
                 "Fila does not provide a qualified or certificate-based electronic signature. We make no statement about the legal effect of a document signed this way. That depends on the law that applies to you and on the person or institution that receives the document. If a particular kind of signature is required, ask the recipient."]),
             ("Your documents", [
-                "Your documents are yours. They stay on your device, and we cannot see them.",
+                "Your documents are yours. They stay on your device, and we cannot see them. The one exception is a page you choose to send to “Turn into text”, described below and in the privacy policy.",
                 "You are responsible for what you scan, change, sign and send, and for having the right to do so. Do not use Fila to alter a document in a way that deceives someone."]),
             ("Fila Pro", [
-                "Scanning, signing and sending are free. Fila Pro is sold through the App Store, either as a yearly subscription or as a one-time purchase. The price is shown in the app before you buy.",
-                "A subscription renews each year until you cancel it in your App Store settings. Payments and refunds are handled by Apple under its own terms."]),
-            ("Accuracy", ["Scanning and text recognition can make mistakes. Check a document before you send it, especially names, numbers and dates."]),
+                "Scanning, signing and sending are free. Fila Pro is sold through the App Store as a subscription, either yearly or monthly. The price is shown in the app before you buy. Your first three Pro documents are free.",
+                "A subscription renews automatically at the end of each period, a year or a month, until you turn it off in your App Store settings. You can do this at any time; Fila Pro then stays on until the end of the period you have paid for. Payments and refunds are handled by Apple under its own terms."]),
+            ("“Turn into text”", [
+                "To read a page exactly, Fila sends a picture of it through Fila’s server to Claude, an AI model by Anthropic, and only after you have agreed to it. You can withdraw your agreement in Fila’s Settings; pages are then read on your phone, less exactly. What is sent and what is kept is described in the privacy policy.",
+                "Because every page read this way has a real cost, it comes with a fair use limit: 200 pages a month with Fila Pro, and three pages to try it without Pro. When the limit is reached, Fila tells you, and you can still read the page on your phone. The service may also be unavailable for a while, for example when it is overloaded."]),
+            ("Accuracy", ["Scanning and text recognition, on the phone or through “Turn into text”, can make mistakes. Check a document before you send it, especially names, numbers and dates."]),
             ("Liability", [
                 "Fila is provided as it is. To the extent the law allows, we are not liable for losses that follow from using the app or from documents made with it.",
                 "Nothing in these terms limits the rights you have as a consumer under the law of your country."]),
@@ -239,12 +268,15 @@ DOCS = {
                 "Filă pune pe document, ca imagine, semnătura pe care o desenezi sau o iei de pe hârtie.",
                 "Filă nu oferă semnătură electronică calificată sau bazată pe certificat. Nu facem nicio afirmație despre efectul juridic al unui document semnat astfel. Acesta depinde de legea care ți se aplică și de persoana sau instituția care primește documentul. Dacă se cere un anumit fel de semnătură, întreabă destinatarul."]),
             ("Documentele tale", [
-                "Documentele sunt ale tale. Rămân pe dispozitivul tău și noi nu le putem vedea.",
+                "Documentele sunt ale tale. Rămân pe dispozitivul tău și noi nu le putem vedea. Singura excepție e o pagină pe care alegi s-o trimiți la „Transformă în text”, descrisă mai jos și în politica de confidențialitate.",
                 "Răspunzi de ce scanezi, schimbi, semnezi și trimiți și de dreptul tău de a face asta. Nu folosi Filă ca să modifici un document într-un fel care înșală pe cineva."]),
             ("Filă Pro", [
-                "Scanatul, semnatul și trimisul sunt gratuite. Filă Pro se vinde prin App Store, ca abonament anual sau ca plată unică. Prețul e afișat în aplicație înainte să cumperi.",
-                "Abonamentul se reînnoiește în fiecare an până îl anulezi din setările App Store. Plățile și rambursările sunt gestionate de Apple, după termenii săi."]),
-            ("Acuratețe", ["Scanarea și recunoașterea textului pot greși. Verifică documentul înainte să-l trimiți, mai ales numele, cifrele și datele."]),
+                "Scanatul, semnatul și trimisul sunt gratuite. Filă Pro se vinde prin App Store ca abonament, anual sau lunar. Prețul e afișat în aplicație înainte să cumperi. Primele trei documente Pro sunt gratuite.",
+                "Abonamentul se reînnoiește automat la sfârșitul fiecărei perioade, an sau lună, până îl oprești din setările App Store. Îl poți opri oricând; Filă Pro rămâne pornit până la sfârșitul perioadei plătite. Plățile și rambursările sunt gestionate de Apple, după termenii săi."]),
+            ("„Transformă în text”", [
+                "Ca să citească exact o pagină, Filă trimite o poză a ei prin serverul Filă la Claude, un model de inteligență artificială de la Anthropic, și doar după ce ți-ai dat acordul. Îți poți retrage acordul din Setările Filă; atunci paginile sunt citite pe telefon, mai puțin exact. Ce se trimite și ce se păstrează e descris în politica de confidențialitate.",
+                "Fiindcă fiecare pagină citită așa are un cost real, există o limită de folosire corectă: 200 de pagini pe lună cu Filă Pro și trei pagini de probă fără Pro. Când ajungi la limită, Filă îți spune, iar pagina o poți citi în continuare pe telefon. Serviciul poate fi și indisponibil o vreme, de exemplu când e supraîncărcat."]),
+            ("Acuratețe", ["Scanarea și recunoașterea textului, pe telefon sau prin „Transformă în text”, pot greși. Verifică documentul înainte să-l trimiți, mai ales numele, cifrele și datele."]),
             ("Răspundere", [
                 "Filă e oferită așa cum este. În măsura permisă de lege, nu răspundem de pierderile care decurg din folosirea aplicației sau din documentele făcute cu ea.",
                 "Nimic din acești termeni nu limitează drepturile pe care le ai în calitate de consumator, după legea țării tale."]),
@@ -256,23 +288,25 @@ DOCS = {
     "support": {
         "en": ("Support", "Help with Fila, and how to reach us.", [
             ("Write to us", [f"{EMAIL}", "Tell us what you were doing and what happened. Please do not attach documents that contain personal data."]),
-            ("Where are my documents?", ["On your iPhone, in Fila. Open the pile from the corner of the camera screen. Nothing is uploaded anywhere."]),
+            ("Where are my documents?", ["On your iPhone, in Fila. Open the pile from the corner of the camera screen. Documents are not uploaded anywhere; only a page you choose to send to “Turn into text” goes through our server, and it is not kept."]),
             ("How do I sign a PDF someone sent me?", ["In the app where you received it, such as Mail or WhatsApp, open the share menu and choose “Sign with Fila”. Sign the page, then send it back."]),
             ("I deleted a document by mistake", ["Right after deleting, tap Undo. Later, open the pile and look in Recently Deleted, where documents are kept for 30 days."]),
             ("The camera does not start", ["Open Settings on your iPhone, find Fila, and allow access to the camera."]),
-            ("Does Fila work without an internet connection?", ["Yes. Scanning, signing and editing happen on your phone. You need a connection only for the app you send the document with."]),
+            ("Does Fila work without an internet connection?", ["Yes. Scanning, signing and editing happen on your phone. You need a connection for the app you send the document with, and for the exact reading of “Turn into text”. Without one, the page is read on your phone, less exactly."]),
+            ("How do I stop pages being sent for “Turn into text”?", ["Open Settings in Fila (the gear in the top left corner of the camera screen) and turn off “Turn into text”. Pages are then read on your phone."]),
             ("How do I remove everything?", ["Delete the documents you no longer need inside the app, or delete the app. Deleting the app removes everything Fila stored on the phone."]),
-            ("Purchases", ["Fila Pro is bought through the App Store. To get it back on a new phone, use Restore Purchases in the app. For refunds, contact Apple."]),
+            ("Purchases", ["Fila Pro is a yearly or monthly subscription, bought through the App Store. To stop it, use “Manage subscription” in Fila’s Settings or your App Store settings. To get it back on a new phone, use “Restore purchases” in the app. For refunds, contact Apple."]),
         ]),
         "ro": ("Suport", "Ajutor pentru Filă și cum ne găsești.", [
             ("Scrie-ne", [f"{EMAIL}", "Spune-ne ce făceai și ce s-a întâmplat. Te rugăm să nu atașezi documente cu date personale."]),
-            ("Unde sunt documentele mele?", ["Pe iPhone-ul tău, în Filă. Deschide teancul din colțul ecranului cu camera. Nimic nu e încărcat nicăieri."]),
+            ("Unde sunt documentele mele?", ["Pe iPhone-ul tău, în Filă. Deschide teancul din colțul ecranului cu camera. Documentele nu sunt încărcate nicăieri; doar o pagină pe care alegi s-o trimiți la „Transformă în text” trece prin serverul nostru și nu e păstrată."]),
             ("Cum semnez un PDF primit de la cineva?", ["În aplicația în care l-ai primit, de exemplu Mail sau WhatsApp, deschide meniul de partajare și alege „Semnează cu Filă”. Semnezi pagina, apoi o trimiți înapoi."]),
             ("Am șters un document din greșeală", ["Imediat după ștergere, atinge „Anulează”. Mai târziu, deschide teancul și caută în „Șterse recent”, unde documentele sunt ținute 30 de zile."]),
             ("Camera nu pornește", ["Deschide Setările iPhone-ului, caută Filă și permite accesul la cameră."]),
-            ("Merge Filă fără internet?", ["Da. Scanatul, semnatul și editarea se fac pe telefon. Ai nevoie de conexiune doar pentru aplicația cu care trimiți documentul."]),
+            ("Merge Filă fără internet?", ["Da. Scanatul, semnatul și editarea se fac pe telefon. Ai nevoie de conexiune pentru aplicația cu care trimiți documentul și pentru citirea exactă din „Transformă în text”. Fără conexiune, pagina e citită pe telefon, mai puțin exact."]),
+            ("Cum opresc trimiterea paginilor la „Transformă în text”?", ["Deschide Setările din Filă (rotița din colțul din stânga sus al ecranului cu camera) și oprește „Transformă în text”. Paginile vor fi citite apoi pe telefon."]),
             ("Cum șterg tot?", ["Șterge din aplicație documentele de care nu mai ai nevoie sau șterge aplicația. Ștergerea aplicației șterge tot ce a păstrat Filă pe telefon."]),
-            ("Cumpărături", ["Filă Pro se cumpără prin App Store. Ca să o ai din nou pe un telefon nou, folosește „Restaurează cumpărăturile” din aplicație. Pentru rambursări, contactează Apple."]),
+            ("Cumpărături", ["Filă Pro e un abonament anual sau lunar, cumpărat prin App Store. Ca să-l oprești, folosește „Gestionează abonamentul” din Setările Filă sau setările App Store. Ca să-l ai din nou pe un telefon nou, folosește „Restaurează cumpărăturile” din aplicație. Pentru rambursări, contactează Apple."]),
         ]),
     },
 }
