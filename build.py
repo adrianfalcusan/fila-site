@@ -193,7 +193,6 @@ def home(lang):
           <li>{e(t['b_once'])}<i></i><b>{e(t['b_once_p'])}</b></li>
         </ul>
         <p class="soft">{e(t['b_note'])}</p>
-        <p class="soft foot"><span class="draft">{e(t['b_draft'])}</span></p>
       </div>
     </article>
   </div>

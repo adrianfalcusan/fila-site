@@ -77,7 +77,6 @@ HOME = {
         "b_pro_items": ["Change the text inside a PDF", "Turn a scan into a PDF with real text"],
         "b_year": "per year", "b_year_p": "$24.99", "b_once": "per month", "b_once_p": "$4.99",
         "b_note": "Your first three Pro documents are free. You see the price before you do the work, never after.",
-        "b_draft": "Provisional prices, set before launch.",
         "b_status": "Scanning, signing and sending stay free.",
         # sfârșitul
         "l_h": ["A sheet of paper and a pen. ", "Nothing else."],
@@ -144,7 +143,6 @@ HOME = {
         "b_pro_items": ["Schimbi textul dintr-un PDF", "Faci dintr-o scanare un PDF cu text adevărat"],
         "b_year": "pe an", "b_year_p": "24,99 USD", "b_once": "pe lună", "b_once_p": "4,99 USD",   # lei: de ales de Adrian din treptele RON
         "b_note": "Primele trei documente Pro sunt gratuite. Vezi prețul înainte de muncă, niciodată după.",
-        "b_draft": "Prețuri provizorii, stabilite înainte de lansare.",
         "b_status": "Scanatul, semnatul și trimisul rămân gratuite.",
         "l_h": ["O foaie și un pix. ", "Atât."],
         "l_btn": "În curând în App Store", "l_fine": "Pentru iPhone, cu iOS 26 sau mai nou.",
